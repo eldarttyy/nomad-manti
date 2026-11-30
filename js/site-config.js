@@ -52,4 +52,5 @@ export const ORDER = {
   slotMinutes: 15,
   weekendDays: [5, 6],    // days 'weekend' items are cooked (0 = Sunday … 5 = Fri, 6 = Sat)
   maxQty: 20,             // per line
+  closedDates: ['2026-11-30'], // days with no online orders ('YYYY-MM-DD'); add a banner in js/notice.js
 };

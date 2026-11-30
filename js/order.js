@@ -59,6 +59,7 @@ function schedule() {
   const slots = [];
   for (let m = Math.ceil(earliest / ORDER.slotMinutes) * ORDER.slotMinutes; m <= last; m += ORDER.slotMinutes) slots.push(m);
   const asap = now.minutes >= open && earliest <= last ? earliest : null;
+  if (ORDER.closedDates?.includes(now.date)) return { now, slots: [], asap: null, state: 'closed', weekend: false };
   const state = asap === null && !slots.length ? 'closed' : now.minutes < open ? 'early' : 'open';
   return { now, slots, asap, state, weekend: ORDER.weekendDays.includes(now.dow) };
 }
